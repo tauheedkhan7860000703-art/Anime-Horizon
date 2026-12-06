@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizon | Original Adventure Manga by Tauheed</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    :root {
+      --black: #070807;
+      --coal: #10110e;
+      --deep-brown: #21140d;
+      --brown: #71321d;
+      --red: #9d3524;
+      --orange: #d56c2e;
+      --gold: #c99845;
+      --pale-gold: #f2d18e;
+      --paper: #e8d5ad;
+      --paper-light: #f2e4c4;
+      --paper-dark: #c8a875;
+      --ink: #24170e;
+      --cream: #fff5dd;
+      --muted: rgba(255, 245, 221, 0.66);
+      --border: rgba(255, 245, 221, 0.14);
+      --ease: cubic-bezier(.16, .84, .25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--black);
+      color: var(--cream);
+      font-family: Inter, sans-serif;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .grain,
+    .dust,
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .grain {
+      opacity: 0.16;
+      mix-blend-mode: overlay;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.035) 0 1px,
+          transparent 1px 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.1) 0 1px,
+          transparent 1px 6px
+        );
+    }
+
+    .dust {
+      opacity: 0.2;
+      background:
+        radial-gradient(circle at 13% 18%, #f7deb0 0 1px, transparent 2px),
+        radial-gradient(circle at 38% 68%, #f7deb0 0 1px, transparent 2px),
+        radial-gradient(circle at 63% 25%, #f7deb0 0 1px, transparent 2px),
+        radial-gradient(circle at 87% 73%, #f7deb0 0 1px, transparent 2px);
+      animation: dustMove 7s ease-in-out infinite alternate;
+    }
+
+    .vignette {
+      box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes dustMove {
+      from {
+        transform: translateY(9px);
+        opacity: 0.1;
+      }
+      to {
+        transform: translateY(-9px);
+        opacity: 0.28;
+      }
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      display: none;
+      min-height: 100vh;
+      animation: screenIn 0.55s var(--ease) both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 74px;
+      padding: 0 clamp(14px, 4vw, 54px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(7, 8, 7, 0.94),
+          rgba(7, 8, 7, 0.65),
+          transparent
+        );
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .brand-symbol {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(201, 152, 69, 0.8);
+      background: rgba(0, 0, 0, 0.22);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    .brand-symbol::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav button,
+    .small-button {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 245, 221, 0.065);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .nav button:hover,
+    .small-button:hover {
+      border-color: rgba(201, 152, 69, 0.72);
+      background: rgba(201, 152, 69, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 104px clamp(18px, 5vw, 78px) 48px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(circle at 72% 22%, rgba(213, 108, 46, 0.16), transparent 26%),
+        radial-gradient(circle at 18% 25%, rgba(201, 152, 69, 0.12), transparent 32%),
+        linear-gradient(180deg, #0a1010, #14140f 48%, #080706);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.7)),
+        radial-gradient(ellipse at 50% 100%, rgba(201, 152, 69, 0.2), transparent 45%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      width: min(930px, 100%);
+      display: grid;
+      justify-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #f4cf83;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Noto Serif JP", serif;
+    }
+
+    h1 {
+      font-size: clamp(76px, 15vw, 190px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.055em;
+      text-shadow:
+        4px 4px 0 rgba(157, 53, 36, 0.62),
+        0 25px 70px rgba(0, 0, 0, 0.58);
+    }
+
+    .hero-tagline {
+      margin-top: 17px;
+      color: var(--pale-gold);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(20px, 2.7vw, 34px);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .creator-line {
+      margin-top: 14px;
+      color: rgba(255, 245, 221, 0.6);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .creator-line b {
+      color: #f5d799;
+      font-weight: 900;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.45vw, 19px);
+      line-height: 1.8;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+
+    .action-button {
+      min-width: 168px;
+      padding: 15px 22px;
+      border: 0;
+      color: #1b1008;
+      background: linear-gradient(135deg, #f5d798, #c8872e 58%, #8d3a22);
+      box-shadow: 0 18px 44px rgba(200, 105, 39, 0.25);
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 900;
+      transition: 0.22s ease;
+    }
+
+    .action-button.secondary {
+      color: var(--cream);
+      border: 1px solid rgba(255, 245, 221, 0.24);
+      background: rgba(255, 245, 221, 0.07);
+      box-shadow: none;
+    }
+
+    .action-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .status-strip {
+      width: min(680px, 100%);
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--border);
+      background: var(--border);
+      clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    }
+
+    .status-item {
+      padding: 16px 18px;
+      text-align: left;
+      background: rgba(8, 9, 8, 0.72);
+    }
+
+    .status-item strong {
+      display: block;
+      color: #f5d799;
+      font-size: 18px;
+    }
+
+    .status-item span {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255, 245, 221, 0.54);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .about-page {
+      min-height: 100vh;
+      padding: 112px clamp(16px, 5vw, 70px) 70px;
+      background:
+        radial-gradient(circle at 84% 14%, rgba(201, 152, 69, 0.13), transparent 28%),
+        radial-gradient(circle at 12% 55%, rgba(157, 53, 36, 0.11), transparent 32%),
+        linear-gradient(180deg, #090b0a, #14130f 55%, #080706);
+    }
+
+    .about-shell {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    .about-heading {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .about-heading h2 {
+      font-size: clamp(52px, 9vw, 112px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+
+    .about-heading .tagline {
+      margin: 14px 0 0;
+      color: var(--pale-gold);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(19px, 2.4vw, 30px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .genre-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .genre {
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 245, 221, 0.16);
+      background: rgba(255, 245, 221, 0.055);
+      color: #f2d18e;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .story-manuscript {
+      position: relative;
+      padding: clamp(28px, 5vw, 68px);
+      overflow: hidden;
+      border: 1px solid rgba(230, 204, 153, 0.28);
+      border-radius: 4px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 17% 12%, rgba(255, 255, 255, 0.38), transparent 22%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(69, 41, 16, 0.035) 0 1px,
+          transparent 1px 5px
+        ),
+        linear-gradient(135deg, #ead8b4, #f4e7c8 48%, #d6bb8a);
+      box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.48),
+        inset 0 0 65px rgba(86, 51, 19, 0.16);
+    }
+
+    .story-manuscript::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(73, 43, 17, 0.17);
+      pointer-events: none;
+    }
+
+    .story-manuscript::after {
+      content: "H";
+      position: absolute;
+      right: clamp(18px, 4vw, 48px);
+      top: 22px;
+      color: rgba(105, 61, 24, 0.075);
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(130px, 22vw, 290px);
+      font-weight: 900;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .story-content {
+      position: relative;
+      z-index: 2;
+      max-width: 870px;
+      margin: auto;
+    }
+
+    .story-content .opening {
+      margin-top: 0;
+      color: #462a16;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(21px, 2.6vw, 32px);
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .story-content p {
+      margin: 0 0 20px;
+      color: #50341f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(16px, 1.55vw, 19px);
+      line-height: 1.95;
+    }
+
+    .story-content p:first-child::first-letter {
+      float: left;
+      margin: 5px 10px 0 0;
+      color: #8a3c23;
+      font-family: "Noto Serif JP", serif;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 0.8;
+    }
+
+    .story-divider {
+      width: min(430px, 75%);
+      height: 1px;
+      margin: 31px auto;
+      background: linear-gradient(90deg, transparent, #8c6338, transparent);
+    }
+
+    .creator-signature {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(90, 55, 18, 0.25);
+      text-align: right;
+    }
+
+    .creator-signature small {
+      display: block;
+      color: #895426;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .creator-signature strong {
+      display: block;
+      margin-top: 6px;
+      color: #3a2412;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: 0.04em;
+    }
+
+    .about-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .book-room {
+      min-height: 100vh;
+      padding: 100px clamp(10px, 3vw, 42px) 35px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 9%, rgba(201, 152, 69, 0.14), transparent 24%),
+        linear-gradient(180deg, #10110d, #080706 78%);
+    }
+
+    .desk {
+      position: relative;
+      width: min(1180px, 100%);
+      min-height: 720px;
+      display: grid;
+      place-items: center;
+    }
+
+    .desk::before {
+      content: "";
+      position: absolute;
+      right: 5%;
+      bottom: 5%;
+      left: 5%;
+      height: 165px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68), transparent 70%);
+      filter: blur(16px);
+    }
+
+    .archive-book {
+      position: relative;
+      z-index: 2;
+      width: min(980px, 96vw);
+      height: min(650px, 72vh);
+      min-height: 560px;
+      perspective: 2100px;
+    }
+
+    .cover-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(430px, 86vw);
+      height: min(610px, 70vh);
+      transform: translate(-50%, -50%) rotateY(-10deg);
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 34px 48px rgba(0, 0, 0, 0.56));
+      transition: 1.1s var(--ease);
+    }
+
+    .archive-book.open .cover-wrap {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) translateX(-310px) rotateY(-124deg);
+    }
+
+    .front-cover {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 224, 162, 0.29);
+      border-radius: 18px 28px 28px 18px;
+      color: #ffe0a0;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.08),
+          transparent 14%,
+          rgba(0, 0, 0, 0.27) 88%,
+          rgba(255, 255, 255, 0.07)
+        ),
+        radial-gradient(circle at 52% 26%, rgba(255, 220, 138, 0.2), transparent 26%),
+        linear-gradient(135deg, #29150c, #77331c 48%, #160f0b);
+      box-shadow:
+        inset 20px 0 34px rgba(0, 0, 0, 0.43),
+        inset -12px 0 18px rgba(255, 255, 255, 0.08),
+        0 34px 90px rgba(0, 0, 0, 0.49);
+    }
+
+    .front-cover::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 224, 162, 0.43);
+      border-radius: 12px 22px 22px 12px;
+      background:
+        radial-gradient(
+          circle at 50% 42%,
+          transparent 0 52px,
+          rgba(255, 224, 162, 0.33) 53px 54px,
+          transparent 55px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0 2px,
+          transparent 2px 8px
+        );
+    }
+
+    .front-cover::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 28px;
+      width: 34px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.38),
+        rgba(255, 255, 255, 0.1),
+        rgba(0, 0, 0, 0.24)
+      );
+    }
+
+    .cover-title {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 42px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .cover-title strong {
+      display: block;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(46px, 8vw, 74px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .cover-title span {
+      display: block;
+      margin-top: 16px;
+      color: rgba(255, 230, 176, 0.75);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .cover-author {
+      position: absolute;
+      right: 0;
+      bottom: 64px;
+      left: 0;
+      z-index: 3;
+      text-align: center;
+      color: rgba(255, 230, 176, 0.82);
+      font-family: "Noto Serif JP", serif;
+      font-size: 15px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .book-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      z-index: 3;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 245, 221, 0.18);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .archive-pages {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.94);
+      filter: drop-shadow(0 38px 62px rgba(0, 0, 0, 0.58));
+      transition: 0.85s ease 0.35s;
+    }
+
+    .archive-book.open .archive-pages {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .paper-page {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border: 1px solid rgba(68, 44, 19, 0.28);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 14%, rgba(255, 255, 255, 0.48), transparent 20%),
+        linear-gradient(
+          90deg,
+          rgba(80, 45, 10, 0.18),
+          transparent 10%,
+          transparent 90%,
+          rgba(50, 28, 9, 0.2)
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(63, 39, 16, 0.04) 0 1px,
+          transparent 1px 5px
+        ),
+        linear-gradient(135deg, var(--paper), var(--paper-light) 44%, var(--paper-dark));
+      box-shadow: inset 0 0 46px rgba(91, 55, 20, 0.13);
+    }
+
+    .paper-page.left {
+      border-radius: 22px 4px 4px 22px;
+    }
+
+    .paper-page.right {
+      border-radius: 4px 22px 22px 4px;
+    }
+
+    .paper-page::before {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 1px solid rgba(74, 45, 18, 0.16);
+      pointer-events: none;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-label {
+      margin-bottom: 14px;
+      color: #895426;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .paper-page h2 {
+      color: #25170d;
+      font-size: clamp(32px, 4vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .paper-page p {
+      margin: 14px 0 0;
+      color: #5a3c20;
+      line-height: 1.7;
+    }
+
+    .season-stack,
+    .chapter-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .index-card {
+      position: relative;
+      padding: 17px;
+      border: 1px solid rgba(90, 55, 18, 0.23);
+      background: rgba(255, 248, 226, 0.4);
+      color: #28180b;
+      text-align: left;
+      transition: 0.22s ease;
+    }
+
+    .index-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, #8e3a22, #d29b42);
+      opacity: 0.78;
+    }
+
+    .index-card:not(.locked):hover {
+      border-color: rgba(142, 58, 34, 0.46);
+      background: rgba(255, 252, 236, 0.7);
+      transform: translateX(4px);
+    }
+
+    .index-card strong {
+      display: block;
+      font-family: "Noto Serif JP", serif;
+      font-size: 20px;
+    }
+
+    .index-card span {
+      display: block;
+      margin-top: 7px;
+      color: #6b4a2b;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    .index-card.locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+      filter: saturate(0.55);
+    }
+
+    .index-card.locked::after {
+      content: "COMING SOON";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 8px;
+      border: 1px solid rgba(142, 58, 34, 0.35);
+      background: #25170d;
+      color: #ffe0a2;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+
+    .reader-layout {
+      min-height: 100vh;
+      padding-top: 74px;
+      display: flex;
+      flex-direction: column;
+      background: #070706;
+    }
+
+    .reader-header {
+      min-height: 78px;
+      padding: 15px clamp(12px, 3vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      background:
+        linear-gradient(
+          90deg,
+          rgba(157, 53, 36, 0.14),
+          transparent 43%,
+          rgba(201, 152, 69, 0.1)
+        ),
+        rgba(8, 8, 7, 0.88);
+    }
+
+    .reader-title span {
+      display: block;
+      color: #f4ce83;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .reader-title strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--cream);
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(20px, 2vw, 30px);
+    }
+
+    .reader-tools {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reader-tools select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #11110f;
+      color: var(--cream);
+      font-weight: 800;
+    }
+
+    .reader-stage {
+      position: relative;
+      flex: 1;
+      min-height: calc(100vh - 210px);
+      padding: 20px clamp(7px, 2vw, 28px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(201, 152, 69, 0.09), transparent 28%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0 1px,
+          transparent 1px 7px
+        ),
+        linear-gradient(180deg, #0d0d0a, #050504);
+    }
+
+    .reader-stage::before {
+      content: "";
+      position: absolute;
+      width: min(1100px, 92vw);
+      height: 90%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 68%);
+      filter: blur(20px);
+    }
+
+    #flipbook {
+      position: relative;
+      z-index: 2;
+      width: min(1000px, 96vw);
+      height: min(700px, 74vh);
+      max-height: 760px;
+      margin: auto;
+    }
+
+    .reader-page {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201, 152, 69, 0.22);
+      background:
+        radial-gradient(circle at 25% 13%, rgba(255, 255, 255, 0.05), transparent 24%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0 1px,
+          transparent 1px 5px
+        ),
+        linear-gradient(135deg, #16171a, #0e0f11 46%, #0a0a0c);
+      box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.7),
+        0 5px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .reader-page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.42),
+          transparent 7%,
+          transparent 93%,
+          rgba(0, 0, 0, 0.42)
+        ),
+        radial-gradient(circle at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.3));
+    }
+
+    .reader-page.hard {
+      color: #ffe2a1;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.08),
+          transparent 18%,
+          rgba(0, 0, 0, 0.25) 88%
+        ),
+        linear-gradient(135deg, #2b160d, #78331c 54%, #130d09);
+    }
+
+    .reader-page.hard::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255, 224, 162, 0.42);
+    }
+
+    .chapter-page {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 34px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 70% 18%, rgba(255, 218, 136, 0.18), transparent 26%),
+        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.34));
+    }
+
+    .chapter-page small {
+      display: block;
+      margin-bottom: 12px;
+      color: rgba(255, 229, 176, 0.72);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .chapter-page strong {
+      display: block;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(36px, 6vw, 70px);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .chapter-page span {
+      display: block;
+      margin-top: 16px;
+      color: rgba(255, 238, 202, 0.76);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .chapter-page em {
+      display: block;
+      margin-top: 22px;
+      color: rgba(255, 229, 176, 0.6);
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 900;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .manga-image {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0e0f11;
+      filter: contrast(1.04);
+    }
+
+    .reader-footer {
+      min-height: 58px;
+      padding: 10px clamp(12px, 3vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-top: 1px solid rgba(255, 245, 221, 0.1);
+      background: #080807;
+    }
+
+    .progress-area {
+      min-width: 230px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      height: 8px;
+      flex: 1;
+      overflow: hidden;
+      border: 1px solid rgba(255, 245, 221, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 245, 221, 0.13);
+    }
+
+    .progress-bar {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--pale-gold));
+      transition: 0.28s ease;
+    }
+
+    .page-number,
+    .reader-tip {
+      color: rgba(255, 245, 221, 0.56);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .page-number {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .reader-tip b {
+      color: #f5d799;
+      font-weight: 900;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      z-index: 100;
+      padding: 12px 15px;
+      opacity: 0;
+      pointer-events: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.84);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 800;
+      transform: translate(-50%, 16px);
+      transition: 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 940px) {
+      .archive-book {
+        height: auto;
+        min-height: 810px;
+      }
+
+      .cover-wrap {
+        height: 480px;
+      }
+
+      .archive-book.open .cover-wrap {
+        transform: translate(-50%, -50%) translateY(-230px) rotateY(-114deg);
+      }
+
+      .archive-pages {
+        position: relative;
+        min-height: 760px;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .paper-page {
+        min-height: 375px;
+        padding: 27px;
+        border-radius: 22px;
+      }
+
+      #flipbook {
+        width: min(520px, 96vw);
+        height: min(690px, 72vh);
+      }
+
+      .nav button.desktop-only {
+        display: none;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .topbar {
+        height: 66px;
+        padding: 0 11px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .brand-symbol {
+        width: 28px;
+        height: 28px;
+      }
+
+      .nav button,
+      .small-button {
+        padding: 9px 11px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+      h1 {
+        font-size: 70px;
+      }
+
+      .button-row {
+        width: 100%;
+      }
+
+      .action-button {
+        width: 100%;
+      }
+
+      .status-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .story-manuscript {
+        padding: 32px 25px;
+      }
+
+      .story-content p {
+        font-size: 16px;
+        line-height: 1.82;
+      }
+
+      .reader-header {
+        padding: 12px;
+      }
+
+      .reader-tools {
+        width: 100%;
+      }
+
+      .reader-tools button,
+      .reader-tools select {
+        flex: 1;
+      }
+
+      .reader-stage {
+        padding: 12px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+  <div class="dust"></div>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <button class="brand" onclick="showScreen('home')" aria-label="Return home">
+      <span class="brand-symbol"></span>
+      <span id="topLabel">Horizon</span>
+    </button>
+
+    <nav class="nav">
+      <button class="desktop-only" onclick="showScreen('home')">Home</button>
+      <button class="desktop-only" onclick="showScreen('about')">About Anime</button>
+      <button onclick="enterArchive()">Book</button>
+      <button onclick="startChapter('season-1', 'chapter-1')">Read</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Original adventure manga</div>
+
+          <h1>Horizon</h1>
+
+          <div class="hero-tagline">The world is bigger than the maps.</div>
+
+          <div class="creator-line">Created by <b>Tauheed</b></div>
+
+          <p class="hero-description">
+            Enter the world of Nareth, open the explorer's book and follow a journey through forgotten roads, distant settlements and mysteries beyond the known horizon.
+          </p>
+
+          <div class="button-row">
+            <button class="action-button" onclick="enterArchive()">Enter the Book</button>
+            <button class="action-button secondary" onclick="showScreen('about')">About Anime</button>
+          </div>
+
+          <div class="status-strip">
+            <div class="status-item">
+              <strong>Season I</strong>
+              <span>Chapter 1 available</span>
+            </div>
+
+            <div class="status-item">
+              <strong>Season II</strong>
+              <span>Coming soon</span>
+            </div>
+
+            <div class="status-item">
+              <strong>18 pages</strong>
+              <span>Book-style reader</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="screen">
+      <div class="about-page">
+        <div class="about-shell">
+          <header class="about-heading">
+            <div class="eyebrow">About the anime</div>
+            <h2>Horizon</h2>
+            <p class="tagline">The world is bigger than the maps.</p>
+            <div class="creator-line">Story and art by <b>Tauheed</b></div>
+
+            <div class="genre-row">
+              <span class="genre">Adventure</span>
+              <span class="genre">Fantasy</span>
+              <span class="genre">Mystery</span>
+              <span class="genre">Friendship</span>
+              <span class="genre">Comedy</span>
+              <span class="genre">Drama</span>
+            </div>
+          </header>
+
+          <article class="story-manuscript">
+            <div class="story-content">
+              <p class="opening">
+                HORIZON is an original adventure, fantasy, mystery, friendship, comedy and drama series set in a vast fictional world called Nareth.
+              </p>
+
+              <p>
+                Beautiful kingdoms, peaceful villages, enormous forests, mountain ranges, rivers, oceans, islands and unexplored territories stretch far beyond the boundaries of ordinary maps. The story follows Tarin Vale, a cheerful, curious and adventurous 15-year-old boy who dreams of becoming the greatest explorer in history.
+              </p>
+
+              <p>
+                Growing up in the peaceful countryside village of Briar Glen, Tarin spends his days imagining the places waiting beyond the distant mountains. His curiosity was inspired by the incredible travel stories his father, Orven Vale, once shared with him.
+              </p>
+
+              <p>
+                Orven was a respected explorer who dedicated his life to discovering unknown places and investigating forgotten geographical routes. He mysteriously disappeared during an expedition when Tarin was only ten years old, leaving behind unanswered questions and a family that never stopped remembering him.
+              </p>
+
+              <p>
+                Five years later, Tarin discovers his father's old exploration journal. It contains geographical drawings, unusual symbols, forgotten locations and a mysterious map showing roads that do not appear on modern maps.
+              </p>
+
+              <p>
+                His discovery introduces him to the ancient Wayroads, an enormous network of routes that once connected distant communities throughout the world. The roads gradually disappeared from common knowledge as settlements changed, nature reclaimed old pathways and generations lost their geographical knowledge.
+              </p>
+
+              <div class="story-divider"></div>
+
+              <p>
+                Determined to follow his father's clues and eventually discover what happened to him, Tarin begins his first major adventure beyond Briar Glen.
+              </p>
+
+              <p>
+                Along the journey, he meets Elia Wren, a practical and observant 15-year-old apprentice mapmaker who dreams of documenting forgotten locations; Tovin Reed, a cheerful and talkative 16-year-old travelling courier who collects stories from different communities; and Edrin Holt, a knowledgeable 58-year-old retired road surveyor who understands the history of ancient travel routes.
+              </p>
+
+              <p>
+                Together, they explore unfamiliar regions, encounter different cultures, discover forgotten settlements, investigate ancient stone markers known as Waymarks and experience both the beauty and difficulties of travelling through an enormous world.
+              </p>
+
+              <p>
+                Their adventures take them through Greenveil Wood, across the River Aven near Rillford, through the busy trading town of Highmere, towards the mountain settlement of Greywatch, beyond Lantern Pass into the hidden village of Alderhollow and eventually to the remote Farstone Plateau.
+              </p>
+
+              <p>
+                Along the way, the group experiences funny conversations, unexpected friendships, challenging journeys, emotional memories, unusual discoveries and situations that require teamwork, observation, courage and intelligent problem-solving rather than simply fighting.
+              </p>
+
+              <div class="story-divider"></div>
+
+              <p>
+                At the heart of the story is Tarin's gradual transformation from an inexperienced young dreamer into a more responsible and capable explorer. He learns that discovering the world is not only about finding new places, but also understanding the people, histories and stories behind them.
+              </p>
+
+              <p>
+                His mother, Mira Vale, remains an important emotional part of his journey, supporting her son's dreams while worrying about the dangers he may face.
+              </p>
+
+              <p>
+                As the mystery develops, the group discovers that the forgotten Wayroads were once a practical system connecting communities across distant regions, and that Orven had been investigating the remaining evidence during his final expedition.
+              </p>
+
+              <p>
+                In the first season, titled <strong>The Forgotten Roads</strong>, Tarin and his companions eventually reach an ancient travellers' shelter called Wayrest on Farstone Plateau. There, Tarin discovers his father's field notebook and undeniable evidence that Orven successfully reached the location after disappearing.
+              </p>
+
+              <p>
+                However, his father's records reveal that the old road continued beyond the eastern ridge, leaving his ultimate whereabouts unknown. Rather than finding his father immediately, Tarin finally discovers a direction to follow.
+              </p>
+
+              <p>
+                The season concludes with him looking towards the enormous unexplored horizon, determined to continue the journey.
+              </p>
+
+              <div class="story-divider"></div>
+
+              <p>
+                HORIZON is ultimately a story about exploration, curiosity, friendship, family, personal growth, forgotten history and the endless possibilities waiting beyond familiar boundaries.
+              </p>
+
+              <p>
+                Its storytelling balances exciting discoveries, peaceful everyday moments, humour, emotional relationships, occasional action and a gradually unfolding central mystery, giving every destination its own identity and every journey a meaningful purpose.
+              </p>
+
+              <p>
+                <strong>The world is enormous, the maps are incomplete, and somewhere beyond the known roads, another adventure is waiting.</strong>
+              </p>
+
+              <div class="creator-signature">
+                <small>Written and illustrated by</small>
+                <strong>Tauheed</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="about-actions">
+            <button class="action-button" onclick="startChapter('season-1', 'chapter-1')">Read Chapter 1</button>
+            <button class="action-button secondary" onclick="enterArchive()">Open the Book</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" class="screen">
+      <div class="book-room">
+        <div class="desk">
+          <div id="archiveBook" class="archive-book">
+            <div class="cover-wrap">
+              <button class="front-cover" onclick="openArchiveBook()" aria-label="Open the Horizon book">
+                <div class="cover-title">
+                  <div>
+                    <strong>Horizon</strong>
+                    <span>Click to open volume</span>
+                  </div>
+                </div>
+
+                <div class="cover-author">Tauheed</div>
+
+                <div class="book-hint">Open the book</div>
+              </button>
+            </div>
+
+            <div class="archive-pages">
+              <article class="paper-page left">
+                <div class="page-inner">
+                  <div class="page-label">Archive index</div>
+                  <h2>Seasons</h2>
+                  <p>Select an available season to view its chapters.</p>
+                  <div id="seasonStack" class="season-stack"></div>
+                </div>
+              </article>
+
+              <article class="paper-page right">
+                <div class="page-inner">
+                  <div id="chapterLabel" class="page-label">Season I selected</div>
+                  <h2>Chapters</h2>
+                  <p id="chapterDescription">
+                    Chapter 1 is available. Chapter 2 is coming soon.
+                  </p>
+                  <div id="chapterStack" class="chapter-stack"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reader" class="screen">
+      <div class="reader-layout">
+        <header class="reader-header">
+          <div class="reader-title">
+            <span id="readerSeason">Season I</span>
+            <strong id="readerChapter">Chapter 1</strong>
+          </div>
+
+          <div class="reader-tools">
+            <button class="small-button" onclick="showScreen('archive')">Back</button>
+            <button class="small-button" onclick="previousPage()">Previous</button>
+            <button class="small-button" onclick="nextPage()">Next</button>
+
+            <select id="directionSelect" onchange="changeDirection()">
+              <option value="ltr">Left to right</option>
+              <option value="rtl">Right to left</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="reader-stage">
+          <div id="flipbook"></div>
+        </div>
+
+        <footer class="reader-footer">
+          <div class="progress-area">
+            <div class="progress-track">
+              <span id="progressBar" class="progress-bar"></span>
+            </div>
+            <div id="pageNumber" class="page-number">Page 1 / 19</div>
+          </div>
+
+          <div class="reader-tip">
+            Horizon by <b>Tauheed</b> · Swipe on mobile or use the keyboard arrow keys.
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Reader loaded</div>
+
+  <script>
+    const mangaImages = [
+      "https://i.postimg.cc/9FJv82VG/1.png",
+      "https://i.postimg.cc/zvfk39Qx/2.jpg",
+      "https://i.postimg.cc/yxNTWwGf/3.jpg",
+      "https://i.postimg.cc/gj0Krf7S/4.jpg",
+      "https://i.postimg.cc/rsp9zvHZ/5.jpg",
+      "https://i.postimg.cc/wMs7W2RR/6.jpg",
+      "https://i.postimg.cc/SRzJZdYs/7.jpg",
+      "https://i.postimg.cc/J0BGTxHR/8.jpg",
+      "https://i.postimg.cc/5yF6PgYh/9.jpg",
+      "https://i.postimg.cc/LXWJBwXc/10.jpg",
+      "https://i.postimg.cc/26t1FMym/11.jpg",
+      "https://i.postimg.cc/W3yd6Czv/12.jpg",
+      "https://i.postimg.cc/k4H2FzGC/13.jpg",
+      "https://i.postimg.cc/V5Q52tXR/14.jpg",
+      "https://i.postimg.cc/SjFjH9cc/15.jpg",
+      "https://i.postimg.cc/vDFDCn5V/16.jpg",
+      "https://i.postimg.cc/qgVgWK2z/17.jpg",
+      "https://i.postimg.cc/F151wS0R/18.jpg"
+    ];
+
+    const chapterOnePages = mangaImages.map((source, index) => ({
+      type: "image",
+      label: "Page " + (index + 1),
+      source
+    }));
+
+    chapterOnePages.push({
+      type: "end",
+      label: "End of Chapter 1",
+      subtitle: "Chapter 2 coming soon"
+    });
+
+    const archiveData = [
+      {
+        id: "season-1",
+        name: "Season I",
+        locked: false,
+        description: "The first season of Horizon.",
+        chapters: [
+          {
+            id: "chapter-1",
+            name: "Chapter 1",
+            note: "Available now",
+            locked: false,
+            pages: chapterOnePages
+          },
+          {
+            id: "chapter-2",
+            name: "Chapter 2",
+            note: "Coming soon",
+            locked: true,
+            pages: []
+          }
+        ]
+      },
+      {
+        id: "season-2",
+        name: "Season II",
+        locked: true,
+        description: "Coming soon",
+        chapters: []
+      }
+    ];
+
+    const screens = document.querySelectorAll(".screen");
+    const topLabel = document.getElementById("topLabel");
+    const archiveBook = document.getElementById("archiveBook");
+    const seasonStack = document.getElementById("seasonStack");
+    const chapterStack = document.getElementById("chapterStack");
+    const chapterLabel = document.getElementById("chapterLabel");
+    const chapterDescription = document.getElementById("chapterDescription");
+    const readerSeason = document.getElementById("readerSeason");
+    const readerChapter = document.getElementById("readerChapter");
+    const flipbookElement = document.getElementById("flipbook");
+    const progressBar = document.getElementById("progressBar");
+    const pageNumber = document.getElementById("pageNumber");
+    const directionSelect = document.getElementById("directionSelect");
+    const toast = document.getElementById("toast");
+
+    let selectedSeason = archiveData[0];
+    let selectedChapter = archiveData[0].chapters[0];
+    let pageFlip = null;
+    let currentPage = 0;
+    let readingDirection = "ltr";
+    let resizeTimer = null;
+
+    function showScreen(id) {
+      screens.forEach(screen => {
+        screen.classList.toggle("active", screen.id === id);
+      });
+
+      const labels = {
+        home: "Horizon",
+        about: "About Anime",
+        archive: "Archive",
+        reader: "Reader"
+      };
+
+      topLabel.textContent = labels[id] || "Horizon";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (id === "archive") {
+        setTimeout(openArchiveBook, 430);
+      }
+
+      if (id === "reader") {
+        setTimeout(buildReader, 90);
+      }
+    }
+
+    function enterArchive() {
+      showScreen("archive");
+    }
+
+    function openArchiveBook() {
+      archiveBook.classList.add("open");
+    }
+
+    function renderArchive() {
+      seasonStack.innerHTML = "";
+
+      archiveData.forEach(season => {
+        const button = document.createElement("button");
+        button.className = "index-card" + (season.locked ? " locked" : "");
+
+        button.innerHTML = `
+          <strong>${season.name}</strong>
+          <span>${season.description}</span>
+        `;
+
+        button.addEventListener("click", () => {
+          if (season.locked) {
+            showToast("Season II is coming soon.");
+            return;
+          }
+
+          selectedSeason = season;
+          selectedChapter = season.chapters[0];
+          renderChapters();
+        });
+
+        seasonStack.appendChild(button);
+      });
+
+      renderChapters();
+    }
+
+    function renderChapters() {
+      chapterLabel.textContent = selectedSeason.name + " selected";
+      chapterDescription.textContent =
+        "Chapter 1 is available. Chapter 2 is coming soon.";
+
+      chapterStack.innerHTML = "";
+
+      selectedSeason.chapters.forEach(chapter => {
+        const button = document.createElement("button");
+        button.className = "index-card" + (chapter.locked ? " locked" : "");
+
+        button.innerHTML = `
+          <strong>${chapter.name}</strong>
+          <span>${chapter.note}</span>
+        `;
+
+        button.addEventListener("click", () => {
+          if (chapter.locked) {
+            showToast("Chapter 2 is coming soon.");
+            return;
+          }
+
+          selectedChapter = chapter;
+          showScreen("reader");
+        });
+
+        chapterStack.appendChild(button);
+      });
+    }
+
+    function startChapter(seasonId, chapterId) {
+      const season =
+        archiveData.find(item => item.id === seasonId) || archiveData[0];
+
+      if (season.locked) {
+        showToast("This season is coming soon.");
+        return;
+      }
+
+      const chapter =
+        season.chapters.find(item => item.id === chapterId) ||
+        season.chapters[0];
+
+      if (chapter.locked) {
+        showToast("This chapter is coming soon.");
+        return;
+      }
+
+      selectedSeason = season;
+      selectedChapter = chapter;
+      showScreen("reader");
+    }
+
+    function buildReader() {
+      readerSeason.textContent = selectedSeason.name;
+      readerChapter.textContent = selectedChapter.name;
+      currentPage = 0;
+
+      if (pageFlip) {
+        try {
+          pageFlip.destroy();
+        } catch (error) {
+          console.warn(error);
+        }
+
+        pageFlip = null;
+      }
+
+      flipbookElement.innerHTML = "";
+
+      selectedChapter.pages.forEach(page => {
+        const pageElement = document.createElement("div");
+        const isHardPage = page.type === "end";
+
+        pageElement.className =
+          "reader-page" + (isHardPage ? " hard" : "");
+
+        if (isHardPage) {
+          pageElement.setAttribute("data-density", "hard");
+
+          pageElement.innerHTML = `
+            <div class="chapter-page">
+              <div>
+                <small>${selectedSeason.name}</small>
+                <strong>${page.label}</strong>
+                <span>${page.subtitle}</span>
+                <em>Created by Tauheed</em>
+              </div>
+            </div>
+          `;
+        } else {
+          const image = document.createElement("img");
+          image.className = "manga-image";
+          image.src = page.source;
+          image.alt = `Horizon ${page.label}`;
+          image.loading = "eager";
+
+          pageElement.appendChild(image);
+        }
+
+        flipbookElement.appendChild(pageElement);
+      });
+
+      if (!window.St || !St.PageFlip) {
+        showToast("The page-turn reader could not load.");
+        updateProgress();
+        return;
+      }
+
+      const pageWidth = window.innerWidth <= 940 ? 430 : 500;
+      const pageHeight = window.innerWidth <= 940 ? 650 : 700;
+
+      pageFlip = new St.PageFlip(flipbookElement, {
+        width: pageWidth,
+        height: pageHeight,
+        size: "stretch",
+        minWidth: 300,
+        maxWidth: 1000,
+        minHeight: 420,
+        maxHeight: 760,
+        drawShadow: true,
+        flippingTime: 850,
+        usePortrait: true,
+        showCover: false,
+        maxShadowOpacity: 0.58,
+        mobileScrollSupport: false,
+        swipeDistance: 28,
+        clickEventForward: true
+      });
+
+      pageFlip.on("flip", event => {
+        currentPage = event.data;
+        updateProgress();
+      });
+
+      pageFlip.on("init", event => {
+        currentPage = event.data.page;
+        updateProgress();
+      });
+
+      pageFlip.loadFromHTML(
+        flipbookElement.querySelectorAll(".reader-page")
+      );
+
+      updateProgress();
+    }
+
+    function nextPage() {
+      if (!pageFlip) return;
+
+      if (readingDirection === "rtl") {
+        pageFlip.flipPrev("bottom");
+      } else {
+        pageFlip.flipNext("bottom");
+      }
+    }
+
+    function previousPage() {
+      if (!pageFlip) return;
+
+      if (readingDirection === "rtl") {
+        pageFlip.flipNext("bottom");
+      } else {
+        pageFlip.flipPrev("bottom");
+      }
+    }
+
+    function changeDirection() {
+      readingDirection = directionSelect.value;
+
+      showToast(
+        readingDirection === "rtl"
+          ? "Right-to-left reading enabled."
+          : "Left-to-right reading enabled."
+      );
+    }
+
+    function updateProgress() {
+      const totalPages = selectedChapter.pages.length;
+      let pageIndex = currentPage;
+
+      if (pageFlip) {
+        try {
+          pageIndex = pageFlip.getCurrentPageIndex();
+        } catch (error) {
+          pageIndex = currentPage;
+        }
+      }
+
+      currentPage = pageIndex;
+
+      const visiblePage = Math.min(pageIndex + 1, totalPages);
+      const percentage =
+        totalPages <= 1
+          ? 100
+          : Math.round((visiblePage / totalPages) * 100);
+
+      progressBar.style.width = percentage + "%";
+      pageNumber.textContent =
+        "Page " + visiblePage + " / " + totalPages;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(showToast.timer);
+
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    document.addEventListener("keydown", event => {
+      const readerIsOpen =
+        document.getElementById("reader").classList.contains("active");
+
+      if (!readerIsOpen) return;
+
+      if (event.key === "ArrowRight") {
+        nextPage();
+      }
+
+      if (event.key === "ArrowLeft") {
+        previousPage();
+      }
+
+      if (event.key === "Escape") {
+        showScreen("archive");
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      const readerIsOpen =
+        document.getElementById("reader").classList.contains("active");
+
+      if (!readerIsOpen) return;
+
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildReader, 280);
+    });
+
+    renderArchive();
+  </script>
+</body>
+</html>
